@@ -75,16 +75,18 @@ paths produce exactly 1,104,839 matching rows). Generated 2025-12-11.
   name parts has been merged into the equivalent row that already used
   spaces, for the same make, age and outcome, with counts and mileage
   summed.
-- **`mot_mileage_2025.csv`** — columns `make, model, age_years,
-  mileage_sum`. Sum of `test_mileage` across all tests (pass and fail) in
-  that `(make, model, age_years)` bucket. Not currently consumed by
-  `cli.py` but was computed by the original `build_joint_table`; kept for
-  future use. ~144K rows, 4.4MB.
-- **`mot_rfr_counts_2025.csv`** — columns `make, model, age_years,
-  rfr_type_code, count`. Reason-for-rejection type counts
-  (`A`=advisory, `F`=fail, `M`=minor, `P`=pass-related) for **failed tests
-  only**, matching what the original `stream_items`/`summarize_rfr_types`
-  would have seen. ~178K rows, 5.3MB.
+
+`build_mot_aggregates.py` originally also wrote two further files,
+`mot_mileage_2025.csv` (per-age mileage sums) and `mot_rfr_counts_2025.csv`
+(reason-for-rejection type counts for failed tests). Neither was ever read
+by any Engine code — `io_mot.py` had `mileage_by_age()` and
+`summarize_rfr_types()` loaders for them, but `cli.py` never called either
+— so both files (322K rows combined) were deleted on 2025-12-11 and the
+two unused loader functions removed from `io_mot.py`, to keep this folder
+small and quick for tooling to scan. If a future feature needs either, the
+script still shows exactly how to rebuild them from the raw extracts (see
+"How the aggregates were produced" above) — they'd just need the original
+zips re-downloaded first.
 
 ## Code changes made to use these instead of the raw zips
 
