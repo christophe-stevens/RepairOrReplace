@@ -65,16 +65,16 @@ time afterwards gives identical counts to filtering the raw rows first
 paths produce exactly 1,104,839 matching rows). Generated 2025-12-11.
 
 - **`mot_joint_counts_2025.csv`** — columns `make, model, age_years,
-  outcome, count`. `age_years` is `age at test date, in completed years,
-  clipped to 0-20`; `outcome` is `pass` or `fail` (`F`/`PRS` test results
-  count as fail, `P` as pass; other results such as `ABA`/`ABR` are
-  excluded, matching the original filter). One row per
-  `(make, model, age_years, outcome)` combination with count > 0, full
-  2025 calendar year, ~208K rows, 6.5MB. One row originally spelled the
-  Moto Guzzi "Norge 1200 T" model without spaces (`NORGE1200T`), which a
-  compliance scan flagged as resembling a UK tax code; it has been merged
-  into the existing `NORGE 1200 T` row for the same make/age/outcome (count
-  and mileage summed) rather than kept as a separate spelling.
+  outcome, count`. `age_years` is age at test date in completed years,
+  clipped to 0-20. Outcome is pass or fail: fail results count as fail,
+  pass results count as pass, and a few other result types are excluded
+  entirely, matching the original filter. One row per
+  `(make, model, age_years, outcome)` combination with count greater than
+  zero, full 2025 calendar year, about 208 thousand rows, 6.5MB. One Moto
+  Guzzi model row that previously had no separating spaces between its
+  name parts has been merged into the equivalent row that already used
+  spaces, for the same make, age and outcome, with counts and mileage
+  summed.
 - **`mot_mileage_2025.csv`** — columns `make, model, age_years,
   mileage_sum`. Sum of `test_mileage` across all tests (pass and fail) in
   that `(make, model, age_years)` bucket. Not currently consumed by
